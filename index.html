@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Colorful Bottle">
+  <meta name="application-name" content="Colorful Bottle">
+  <meta name="theme-color" content="#fff8ee" id="meta-theme-color">
+  <title>Colorful Bottle</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-sunlit">
+  <!-- 背景装飾レイヤー -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+    <div class="bg-sunbeams"></div>
+  </div>
+
+  <div id="app" class="app-shell">
+    <!-- ヘッダー -->
+    <header class="top-bar">
+      <button class="stage-pill stage-pill-btn" id="stage-badge" type="button" aria-label="ステージを選ぶ" title="タップで過去ステージを選べます">
+        <span class="stage-mode-tag" id="mode-tag">ステージ</span>
+        <span class="stage-number" id="stage-num">1</span>
+        <span class="stage-caret" aria-hidden="true">▾</span>
+      </button>
+
+      <div class="currency-pill" id="drops-badge" title="集めたしずく">
+        <span class="drop-icon" aria-hidden="true">💧</span>
+        <span class="drop-count" id="drop-count">0</span>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="btn-daily" aria-label="今日の1問" title="今日の1問">
+          <span class="icon-emoji">📅</span>
+          <span class="badge-dot hidden" id="daily-dot"></span>
+        </button>
+        <button class="icon-btn" id="btn-garden" aria-label="お庭" title="お庭">
+          <span class="icon-emoji">🌸</span>
+          <span class="badge-dot hidden" id="garden-dot"></span>
+        </button>
+        <button class="icon-btn" id="btn-shop" aria-label="きせかえ" title="きせかえ">
+          <span class="icon-emoji">🎨</span>
+          <span class="badge-dot hidden" id="shop-dot"></span>
+        </button>
+        <button class="icon-btn" id="btn-settings" aria-label="せってい" title="せってい">
+          <span class="icon-emoji">⚙️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 優しいガイド・メッセージバー -->
+    <div class="status-strip">
+      <div class="status-message" id="status-message">
+        同じ色の水を1つのボトルにまとめましょう
+      </div>
+      <button class="back-normal-btn hidden" id="btn-back-normal">
+        最新ステージへ戻る
+      </button>
+    </div>
+
+    <!-- メインゲームキャンバス -->
+    <main class="stage-area" id="stage-area">
+      <canvas id="game-canvas" aria-label="色水パズルの盤面"></canvas>
+      <!-- コンボ・ほめ言葉フローティング演出 -->
+      <div id="toast-layer" class="toast-layer" aria-live="polite"></div>
+    </main>
+
+    <!-- 下部操作ボタン（大きくてわかりやすい日本語ラベル付き） -->
+    <footer class="controls-bar">
+      <button class="ctrl-btn" id="btn-undo" aria-label="1つ戻る">
+        <span class="ctrl-icon">↩️</span>
+        <span class="ctrl-label">1つ戻る</span>
+      </button>
+      <button class="ctrl-btn" id="btn-restart" aria-label="最初から">
+        <span class="ctrl-icon">🔄</span>
+        <span class="ctrl-label">最初から</span>
+      </button>
+      <button class="ctrl-btn ctrl-hint" id="btn-hint" aria-label="ヒント">
+        <span class="ctrl-icon">💡</span>
+        <span class="ctrl-label">ヒント</span>
+      </button>
+      <button class="ctrl-btn ctrl-add" id="btn-add-bottle" aria-label="ボトル追加">
+        <span class="ctrl-icon">🧪<span class="plus-mini">+</span></span>
+        <span class="ctrl-label">ボトル追加</span>
+        <span class="ctrl-sub" id="add-bottle-left">あと1回</span>
+      </button>
+    </footer>
+  </div>
+
+  <!-- ==========================================
+       モーダル：ステージクリア
+       ========================================== -->
+  <div class="modal-backdrop hidden" id="modal-clear" role="dialog" aria-modal="true" aria-labelledby="clear-title">
+    <div class="modal-card clear-card">
+      <div class="clear-ribbon" id="clear-ribbon">✨ クリア！ ✨</div>
+      <h2 class="clear-title" id="clear-title">きれいに揃いました！</h2>
+      <p class="clear-subtitle" id="clear-subtitle">とてもスムーズでしたね</p>
+
+      <!-- 獲得しずく＆手数 -->
+      <div class="clear-stats">
+        <div class="stat-chip">
+          <span class="stat-label">もらったしずく</span>
+          <span class="stat-val" id="clear-drops">+15 💧</span>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-label">動かした回数</span>
+          <span class="stat-val" id="clear-moves">12 回</span>
+        </div>
+      </div>
+
+      <!-- お花育成ゲージ（次々やりたくなる仕掛け） -->
+      <div class="flower-progress-box" id="flower-progress-box">
+        <div class="flower-stage-visual" id="clear-flower-visual"></div>
+        <div class="flower-progress-info">
+          <div class="flower-progress-title" id="clear-flower-text">次の花まで あと2ステージ</div>
+          <div class="progress-track">
+            <div class="progress-fill" id="clear-flower-bar" style="width: 33%"></div>
+          </div>
+          <div class="flower-progress-sub" id="clear-flower-sub">つぼみがふくらんできました🌱</div>
+        </div>
+      </div>
+
+      <div class="modal-actions-col">
+        <button class="primary-btn pulse-btn" id="btn-next-stage">
+          つぎのステージへ ➔
+        </button>
+        <button class="secondary-btn hidden" id="btn-clear-to-latest">
+          最新ステージへ戻る
+        </button>
+        <button class="secondary-btn hidden" id="btn-clear-to-garden">
+          🌸 咲いたお花を見にいく
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       モーダル：ステージ選択（過去ステージやり直し）
+       ========================================== -->
+  <div class="modal-backdrop hidden" id="modal-stages" role="dialog" aria-modal="true" aria-labelledby="stages-title">
+    <div class="modal-card tall-card">
+      <div class="modal-header">
+        <h2 id="stages-title">🗺️ ステージをえらぶ</h2>
+        <button class="close-btn" data-close="modal-stages" aria-label="閉じる">✕</button>
+      </div>
+      <div class="stages-summary" id="stages-summary">
+        最高到達：ステージ 1（総ステージ数：無限 ∞）
+      </div>
+      <p class="modal-hint-text">
+        これまでに進んだステージをタップすると、いつでも何度でもやり直せます。クリアするとおまけのしずく 💧+5 がもらえます！
+      </p>
+
+      <div class="stage-page-bar" id="stage-page-bar">
+        <button type="button" class="page-btn" id="btn-stage-prev">◀ まえ</button>
+        <span class="page-label" id="stage-page-label">1 〜 20</span>
+        <button type="button" class="page-btn" id="btn-stage-next">つぎ ▶</button>
+      </div>
+
+      <div class="stages-grid" id="stages-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       モーダル：お庭（お花図鑑）
+       ========================================== -->
+  <div class="modal-backdrop hidden" id="modal-garden" role="dialog" aria-modal="true" aria-labelledby="garden-title">
+    <div class="modal-card tall-card">
+      <div class="modal-header">
+        <h2 id="garden-title">🌸 わたしのお庭</h2>
+        <button class="close-btn" data-close="modal-garden" aria-label="閉じる">✕</button>
+      </div>
+      <div class="garden-summary" id="garden-summary">
+        咲かせたお花：0 / 24 種類
+      </div>
+      <p class="modal-hint-text">新しいステージや今日の1問を3回クリアするごとに、新しいお花が1輪咲きます。</p>
+      <div class="garden-grid" id="garden-grid"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       モーダル：きせかえ（ボトル・背景・豪華せん演出）
+       ========================================== -->
+  <div class="modal-backdrop hidden" id="modal-shop" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+    <div class="modal-card tall-card">
+      <div class="modal-header">
+        <h2 id="shop-title">🎨 きせかえ</h2>
+        <div class="modal-currency">💧 <span id="shop-drop-count">0</span></div>
+        <button class="close-btn" data-close="modal-shop" aria-label="閉じる">✕</button>
+      </div>
+
+      <div class="tab-bar tab-bar-3">
+        <button class="tab-btn active" data-tab="bottles">ボトル</button>
+        <button class="tab-btn" data-tab="themes">背景</button>
+        <button class="tab-btn" data-tab="toppers">せん・演出</button>
+      </div>
+
+      <div class="shop-panel" id="panel-bottles"></div>
+      <div class="shop-panel hidden" id="panel-themes"></div>
+      <div class="shop-panel hidden" id="panel-toppers"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       モーダル：今日の1問（デイリーチャレンジ）
+       ========================================== -->
+  <div class="modal-backdrop hidden" id="modal-daily" role="dialog" aria-modal="true" aria-labelledby="daily-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="daily-title">📅 今日の1問</h2>
+        <button class="close-btn" data-close="modal-daily" aria-label="閉じる">✕</button>
+      </div>
+      <div class="daily-hero">
+        <div class="daily-date-label" id="daily-date-label">2026年12月17日</div>
+        <div class="daily-status-pill" id="daily-status-pill">未挑戦</div>
+        <p class="daily-desc">
+          毎日ちがう特別な色水パズルが届きます。<br>
+          クリアするとボーナス <strong>💧+40</strong> とスタンプがもらえます！
+        </p>
+      </div>
+
+      <div class="daily-calendar-box">
+        <div class="daily-cal-title" id="daily-cal-title">今月のスタンプ（0日クリア）</div>
+        <div class="daily-cal-grid" id="daily-cal-grid"></div>
+      </div>
+
+      <div class="modal-actions-col">
+        <button class="primary-btn" id="btn-play-daily">今日の1問を遊ぶ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       モーダル：せってい
+       ========================================== -->
+  <div class="modal-backdrop hidden" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="settings-title">⚙️ せってい</h2>
+        <button class="close-btn" data-close="modal-settings" aria-label="閉じる">✕</button>
+      </div>
+
+      <div class="settings-list">
+        <label class="setting-row">
+          <div class="setting-text">
+            <span class="setting-name">効果音（水の音・コルク）</span>
+            <span class="setting-desc">トクトク注ぐ音やクリア音を鳴らします</span>
+          </div>
+          <input type="checkbox" id="toggle-sfx" class="toggle-switch" checked>
+        </label>
+
+        <label class="setting-row">
+          <div class="setting-text">
+            <span class="setting-name">やさしいBGM</span>
+            <span class="setting-desc">穏やかなオルゴール風の音楽を流します</span>
+          </div>
+          <input type="checkbox" id="toggle-bgm" class="toggle-switch">
+        </label>
+
+        <label class="setting-row">
+          <div class="setting-text">
+            <span class="setting-name">色のマーク表示</span>
+            <span class="setting-desc">色に小さな模様を付けてさらに見分けやすくします</span>
+          </div>
+          <input type="checkbox" id="toggle-patterns" class="toggle-switch">
+        </label>
+
+        <div class="setting-row setting-col">
+          <div class="setting-text">
+            <span class="setting-name">注ぐスピード</span>
+            <span class="setting-desc">お好みのテンポを選べます</span>
+          </div>
+          <div class="speed-segmented" id="speed-selector">
+            <button type="button" class="seg-btn" data-speed="slow">ゆったり</button>
+            <button type="button" class="seg-btn active" data-speed="normal">ふつう</button>
+            <button type="button" class="seg-btn" data-speed="fast">サクサク</button>
+          </div>
+        </div>
+
+        <details class="backup-details">
+          <summary>セーブデータの引き継ぎ・バックアップ</summary>
+          <p class="backup-note">
+            別のスマホに移すときや念のための保存に使えます。下の文字をコピーしてメモ帳などに残しておけます。
+          </p>
+          <textarea id="backup-code" class="backup-textarea" rows="3" placeholder="ここにセーブコードが表示されます"></textarea>
+          <div class="backup-btns">
+            <button type="button" class="small-btn" id="btn-export-save">コピーする</button>
+            <button type="button" class="small-btn" id="btn-import-save">読み込む</button>
+          </div>
+          <div id="backup-msg" class="backup-msg"></div>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- 複数ファイル読み込み（file://でもGitHub Pagesでも動く通常スクリプト方式） -->
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/generator.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
