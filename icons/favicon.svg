@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- 温かい陽だまり背景グラデーション -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFBF3"/>
+      <stop offset="52%" stop-color="#FCE7CA"/>
+      <stop offset="100%" stop-color="#F2C89C"/>
+    </linearGradient>
+
+    <radialGradient id="softOrb1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFD08A" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#FFD08A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="softOrb2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FF96B0" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FF96B0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="softOrb3" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#89DCB8" stop-opacity="0.36"/>
+      <stop offset="100%" stop-color="#89DCB8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="sunGlow" cx="80%" cy="16%" r="55%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 4色の液体グラデーション -->
+    <linearGradient id="colRose" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF8393"/>
+      <stop offset="35%" stop-color="#E84A5F"/>
+      <stop offset="100%" stop-color="#BD2A3D"/>
+    </linearGradient>
+    <linearGradient id="colBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#70B6FF"/>
+      <stop offset="35%" stop-color="#2F86EB"/>
+      <stop offset="100%" stop-color="#1B5FB3"/>
+    </linearGradient>
+    <linearGradient id="colYellow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFE169"/>
+      <stop offset="35%" stop-color="#F2B705"/>
+      <stop offset="100%" stop-color="#C48B00"/>
+    </linearGradient>
+    <linearGradient id="colGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#65E2A6"/>
+      <stop offset="35%" stop-color="#29B473"/>
+      <stop offset="100%" stop-color="#178250"/>
+    </linearGradient>
+
+    <!-- ガラス光沢 -->
+    <linearGradient id="glassBody" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.82"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.54"/>
+    </linearGradient>
+    <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- 右側の受けボトル用クリップ -->
+    <clipPath id="recvClip">
+      <path d="M 262 194 L 262 396 A 56 56 0 0 0 374 396 L 374 194 Z"/>
+    </clipPath>
+
+    <!-- 左上の注ぎボトル用クリップ（ローカル座標系） -->
+    <clipPath id="pourClip">
+      <path d="M -42 -91 L -42 56 A 42 42 0 0 0 42 56 L 42 -91 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- フルブリード背景（透過なし・iOS対応） -->
+  <rect x="0" y="0" width="512" height="512" fill="url(#bgGrad)"/>
+  <circle cx="90" cy="90" r="190" fill="url(#softOrb1)"/>
+  <circle cx="430" cy="410" r="210" fill="url(#softOrb2)"/>
+  <circle cx="115" cy="420" r="180" fill="url(#softOrb3)"/>
+  <rect x="0" y="0" width="512" height="512" fill="url(#sunGlow)"/>
+
+  <g transform="translate(256,256) scale(1.0) translate(-256,-256)">
+    <!-- 受けボトルの接地影 -->
+    <ellipse cx="318" cy="462" rx="68" ry="15" fill="#7C5331" opacity="0.18"/>
+
+    <!-- ===== 受け側ボトル（4色の色水） ===== -->
+    <path d="M 258 190 L 258 396 A 60 60 0 0 0 378 396 L 378 190 Z" fill="url(#glassBody)"/>
+
+    <g clip-path="url(#recvClip)">
+      <!-- 最下層：エメラルド -->
+      <rect x="255" y="392" width="126" height="72" fill="url(#colGreen)"/>
+      <!-- 2層目：ヒマワリ -->
+      <rect x="255" y="340" width="126" height="53" fill="url(#colYellow)"/>
+      <rect x="255" y="391" width="126" height="3" fill="#FFFFFF" opacity="0.32"/>
+      <!-- 3層目：ソラ -->
+      <rect x="255" y="288" width="126" height="53" fill="url(#colBlue)"/>
+      <rect x="255" y="339" width="126" height="3" fill="#FFFFFF" opacity="0.32"/>
+      <!-- 最上層：ローズ（注がれて波打つ！） -->
+      <path d="M 255 245 Q 288 236 318 245 T 381 245 L 381 290 L 255 290 Z" fill="url(#colRose)"/>
+      <rect x="255" y="287" width="126" height="3" fill="#FFFFFF" opacity="0.32"/>
+      <!-- 水面メニスカス -->
+      <ellipse cx="318" cy="245" rx="54" ry="9" fill="#FF9AA8" opacity="0.72"/>
+      <ellipse cx="301" cy="244" rx="23" ry="4.2" fill="#FFFFFF" opacity="0.65"/>
+
+      <!-- 液体内の気泡 -->
+      <circle cx="300" cy="268" r="5" fill="#FFFFFF" opacity="0.60"/>
+      <circle cx="334" cy="276" r="3.5" fill="#FFFFFF" opacity="0.54"/>
+      <circle cx="314" cy="310" r="4.2" fill="#FFFFFF" opacity="0.46"/>
+      <circle cx="342" cy="364" r="3.2" fill="#FFFFFF" opacity="0.40"/>
+    </g>
+
+    <!-- 受け側ガラスのハイライト＆枠線 -->
+    <rect x="273" y="206" width="18" height="206" rx="9" fill="url(#glassShine)"/>
+    <rect x="355" y="212" width="6" height="184" rx="3" fill="#FFFFFF" opacity="0.35"/>
+    <path d="M 258 190 L 258 396 A 60 60 0 0 0 378 396 L 378 190 Z"
+          fill="none" stroke="#6E5647" stroke-opacity="0.52" stroke-width="7" stroke-linejoin="round"/>
+    <!-- 口元リム -->
+    <rect x="247" y="180" width="142" height="18" rx="9"
+          fill="#FFFFFF" fill-opacity="0.92" stroke="#6E5647" stroke-opacity="0.55" stroke-width="5.5"/>
+
+    <!-- ===== 注ぎ水流（注ぎ口から受け側水面へ滑らかに落下） ===== -->
+    <path d="M 259.1 155.1 Q 308 161.1 317 248"
+          fill="none" stroke="#E84A5F" stroke-width="19" stroke-linecap="round"/>
+    <path d="M 261.1 153.1 Q 305 159.1 314 246"
+          fill="none" stroke="#FF9AA8" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- 水しぶきドロップ -->
+    <circle cx="295" cy="229" r="6" fill="#FF7E8E"/>
+    <circle cx="339" cy="225" r="5" fill="#FF9AA8"/>
+    <circle cx="348" cy="237" r="3.6" fill="#FFE066"/>
+
+    <!-- ===== 左上の傾いた注ぎボトル ===== -->
+    <g transform="translate(158.0, 140.0) rotate(70.0)">
+      <!-- ガラス背面 -->
+      <path d="M -46 -94 L -46 56 A 46 46 0 0 0 46 56 L 46 -94 Z" fill="url(#glassBody)"/>
+
+      <!-- 内部のローズ色水（重力方向に水平化、注ぎ口まで満たす） -->
+      <g clip-path="url(#pourClip)">
+        <g transform="rotate(-70.0)">
+          <rect x="-180" y="9.1" width="360" height="220" fill="url(#colRose)"/>
+          <ellipse cx="12" cy="10.1" rx="120" ry="7" fill="#FF9AA8" opacity="0.72"/>
+          <circle cx="-16" cy="35.1" r="4.8" fill="#FFFFFF" opacity="0.54"/>
+          <circle cx="20" cy="49.1" r="3.6" fill="#FFFFFF" opacity="0.46"/>
+        </g>
+      </g>
+
+      <!-- ガラス光沢＆輪郭 -->
+      <rect x="-32" y="-78" width="13" height="140" rx="6.5" fill="url(#glassShine)"/>
+      <rect x="27" y="-72" width="5" height="124" rx="2.5" fill="#FFFFFF" opacity="0.34"/>
+      <path d="M -46 -94 L -46 56 A 46 46 0 0 0 46 56 L 46 -94 Z"
+            fill="none" stroke="#6E5647" stroke-opacity="0.52" stroke-width="6.5" stroke-linejoin="round"/>
+      <!-- 口元リム -->
+      <rect x="-55" y="-102" width="110" height="16" rx="8"
+            fill="#FFFFFF" fill-opacity="0.92" stroke="#6E5647" stroke-opacity="0.55" stroke-width="5"/>
+    </g>
+
+    <!-- ===== きらめき星＆アクセント ===== -->
+    <!-- 右上の大きめゴールド星 -->
+    <path d="M 412 86 L 420 107 L 441 115 L 420 123 L 412 144 L 404 123 L 383 115 L 404 107 Z"
+          fill="#FFD54F" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+    <!-- 左下の白星 -->
+    <path d="M 118 358 L 124 373 L 139 379 L 124 385 L 118 400 L 112 385 L 97 379 L 112 373 Z"
+          fill="#FFFFFF" opacity="0.94"/>
+    <!-- 上のキラキラ小星 -->
+    <path d="M 340 102 L 344 113 L 355 117 L 344 121 L 340 132 L 336 121 L 325 117 L 336 113 Z"
+          fill="#FFFFFF" opacity="0.90"/>
+  </g>
+</svg>
